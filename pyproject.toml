@@ -2,19 +2,18 @@
 addopts = "-ra"
 testpaths = ["software/analysis-pipeline/tests"]
 
-# Coverage settings via CLI in CI; if you want local default, uncomment:
-# addopts = "-ra --cov=analysis_pipeline --cov-report=term-missing --cov-fail-under=70"
-
 [tool.mypy]
 python_version = "3.12"
 packages = ["analysis_pipeline"]
-ignore_missing_imports = true         # start lenient, ratchet later
+# Make mypy see the src layout even if not installed:
+mypy_path = ["software/analysis-pipeline/src"]
+ignore_missing_imports = true
 warn_unused_ignores = true
 no_implicit_optional = true
 check_untyped_defs = true
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
@@ -22,7 +21,28 @@ name = "analysis-pipeline"
 version = "0.0.0"
 dependencies = []
 
+# So `pip install -e ".[dev]"` actually installs these tools
+[project.optional-dependencies]
+dev = ["pre-commit", "ruff", "black", "pytest", "mypy"]
+
 [tool.hatch.build.targets.wheel]
-packages = [
-  { include = "analysis_pipeline", from = "software/analysis-pipeline/src" }
-]
+# ✅ Hatchling: list of DIR PATHS to importable packages
+packages = ["software/analysis-pipeline/src/analysis_pipeline"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["software/analysis-pipeline/src"]
+extend-exclude = [".venv", "build", "dist", "**/.ipynb_checkpoints"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E203", "E501"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["analysis_pipeline"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+"software/analysis-pipeline/tests/*" = ["F401", "F841"]
