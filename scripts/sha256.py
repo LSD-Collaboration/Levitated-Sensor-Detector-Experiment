@@ -1,6 +1,6 @@
-import sys
 import hashlib
 import pathlib
+import sys
 
 for p in map(pathlib.Path, sys.argv[1:]):
     h = hashlib.sha256(p.read_bytes()).hexdigest()

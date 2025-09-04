@@ -12,12 +12,12 @@ functions in analysis_functions.py
 # %%
 
 import os
+
+import analysis_functions as fun  # homemade functions for fitting, calibrating, etc.
+import matplotlib.pyplot as plt
 from nptdms import TdmsFile
 from scipy import signal as s
 from scipy.signal import welch
-import matplotlib.pyplot as plt
-
-import analysis_functions as fun  # homemade functions for fitting, calibrating, etc.
 
 
 def tdsm_import(files, CHANNEL_INDEX, FILE_INDEX, FS=None):

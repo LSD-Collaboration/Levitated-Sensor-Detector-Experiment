@@ -9,12 +9,12 @@ particles, including lorentzians fits, calibration, and temperature calculations
 
 """
 
-import numpy as np
-from scipy.optimize import curve_fit
-from scipy import signal as s
-from scipy.signal import welch
-from scipy.constants import k as k_B
 import matplotlib.pyplot as plt
+import numpy as np
+from scipy import signal as s
+from scipy.constants import k as k_B
+from scipy.optimize import curve_fit
+from scipy.signal import welch
 
 
 def lorentzian(f, A, gamma, f0, offset):

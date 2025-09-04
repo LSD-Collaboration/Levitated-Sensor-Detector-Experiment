@@ -1,6 +1,7 @@
 import json
 import sys
-from jsonschema import validate, Draft202012Validator
+
+from jsonschema import Draft202012Validator, validate
 
 schema = json.load(open("data/schemas/manifest.schema.json"))
 doc = json.load(open(sys.argv[1]))
